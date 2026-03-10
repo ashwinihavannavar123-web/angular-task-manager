@@ -1,0 +1,105 @@
+<div class="container mt-5">
+
+  <mat-card>
+
+    <h2 class="text-center mb-4">Task Manager</h2>
+
+    <!-- Add Task Form -->
+
+    <form [formGroup]="taskForm" (ngSubmit)="addTask()" class="row g-3">
+
+      <div class="col-md-5">
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Task Title</mat-label>
+          <input matInput formControlName="title">
+        </mat-form-field>
+
+      </div>
+
+      <div class="col-md-5">
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Description</mat-label>
+          <input matInput formControlName="description">
+        </mat-form-field>
+
+      </div>
+
+      <div class="col-md-2 d-grid">
+
+        <button mat-raised-button color="primary" type="submit">
+          Add Task
+        </button>
+
+      </div>
+
+    </form>
+
+  </mat-card>
+
+
+  <!-- Filter Buttons -->
+
+  <div class="mt-4 text-center">
+
+    <mat-button-toggle-group>
+
+      <mat-button-toggle (click)="setFilter('all')">
+        All
+      </mat-button-toggle>
+
+      <mat-button-toggle (click)="setFilter('completed')">
+        Completed
+      </mat-button-toggle>
+
+      <mat-button-toggle (click)="setFilter('pending')">
+        Pending
+      </mat-button-toggle>
+
+    </mat-button-toggle-group>
+
+  </div>
+
+
+  <!-- Task List -->
+
+  <div class="row mt-4">
+
+    <div class="col-md-6 mb-3" *ngFor="let task of filteredTasks; let i = index">
+
+      <mat-card>
+
+        <div class="d-flex justify-content-between">
+
+          <div>
+
+            <mat-checkbox
+              [checked]="task.completed"
+              (change)="toggleTask(task)"
+            >
+            </mat-checkbox>
+
+            <span [class.completed]="task.completed">
+
+              <b>{{task.title}}</b>
+
+              <p class="mb-0">{{task.description}}</p>
+
+            </span>
+
+          </div>
+
+          <button mat-icon-button color="warn" (click)="deleteTask(i)">
+            <mat-icon>delete</mat-icon>
+          </button>
+
+        </div>
+
+      </mat-card>
+
+    </div>
+
+  </div>
+
+</div>
